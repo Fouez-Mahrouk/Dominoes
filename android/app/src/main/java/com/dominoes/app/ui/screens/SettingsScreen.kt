@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -58,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -77,6 +79,7 @@ fun SettingsScreen(
     onToggleVibration: () -> Unit,
     onToggleSound: () -> Unit,
     onToggleModeTip: () -> Unit,
+    onToggleHighContrast: () -> Unit,
     onSelectDefaultDifficulty: (Difficulty) -> Unit,
     onResetScores: () -> Unit,
     modifier: Modifier = Modifier
@@ -111,7 +114,7 @@ fun SettingsScreen(
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = palette.surfaceCard,
-            border = BorderStroke(1.dp, palette.divider),
+            border = BorderStroke(palette.borderWidth, palette.divider),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -126,7 +129,7 @@ fun SettingsScreen(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Warm off-white with charcoal tiles in light mode · Deep navy with ivory tiles in dark mode",
+                        text = "Warm paper with ivory tiles in light mode · Warm black with lantern amber in dark mode. High contrast adds stronger lines and colour-blind-safe colours to both.",
                         color = palette.textSecondary,
                         fontSize = 12.sp
                     )
@@ -149,7 +152,7 @@ fun SettingsScreen(
                                 .weight(1f)
                                 .height(44.dp),
                             shape = RoundedCornerShape(14.dp),
-                            color = if (active) palette.textPrimary else palette.background.copy(alpha = 0.65f)
+                            color = if (active) (if (palette.isDark) palette.textPrimary else palette.accentFill) else palette.background.copy(alpha = 0.65f)
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxSize(),
@@ -159,13 +162,13 @@ fun SettingsScreen(
                                 Icon(
                                     imageVector = icon,
                                     contentDescription = null,
-                                    tint = if (active) palette.background else palette.textSecondary,
+                                    tint = if (active) (if (palette.isDark) palette.background else palette.onAccentFill) else palette.textSecondary,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.size(6.dp))
                                 Text(
                                     text = mode.label,
-                                    color = if (active) palette.background else palette.textSecondary,
+                                    color = if (active) (if (palette.isDark) palette.background else palette.onAccentFill) else palette.textSecondary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -173,6 +176,15 @@ fun SettingsScreen(
                         }
                     }
                 }
+
+                HorizontalDivider(color = palette.divider)
+                SettingToggleRow(
+                    icon = Icons.Filled.Visibility,
+                    title = "High contrast",
+                    subtitle = "Stronger lines and colour-blind-safe colours, in light and dark",
+                    checked = settings.highContrast,
+                    onCheckedChange = { onToggleHighContrast() }
+                )
             }
         }
 
@@ -180,7 +192,7 @@ fun SettingsScreen(
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = palette.surfaceCard,
-            border = BorderStroke(1.dp, palette.divider),
+            border = BorderStroke(palette.borderWidth, palette.divider),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp)) {
@@ -214,7 +226,7 @@ fun SettingsScreen(
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = palette.surfaceCard,
-            border = BorderStroke(1.dp, palette.divider),
+            border = BorderStroke(palette.borderWidth, palette.divider),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -239,7 +251,7 @@ fun SettingsScreen(
                                 .weight(1f)
                                 .height(44.dp),
                             shape = RoundedCornerShape(14.dp),
-                            color = if (active) palette.textPrimary else palette.background.copy(alpha = 0.65f)
+                            color = if (active) (if (palette.isDark) palette.textPrimary else palette.accentFill) else palette.background.copy(alpha = 0.65f)
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxSize(),
@@ -248,7 +260,7 @@ fun SettingsScreen(
                             ) {
                                 Text(
                                     text = diff.label,
-                                    color = if (active) palette.background else palette.textSecondary,
+                                    color = if (active) (if (palette.isDark) palette.background else palette.onAccentFill) else palette.textSecondary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -263,7 +275,7 @@ fun SettingsScreen(
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = palette.surfaceCard,
-            border = BorderStroke(1.dp, palette.divider),
+            border = BorderStroke(palette.borderWidth, palette.divider),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -339,7 +351,7 @@ fun SettingsScreen(
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = palette.surfaceCard,
-            border = BorderStroke(1.dp, palette.divider),
+            border = BorderStroke(palette.borderWidth, palette.divider),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -358,6 +370,19 @@ fun SettingsScreen(
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium
                 )
+                val context = LocalContext.current
+                val versionName = remember {
+                    runCatching {
+                        context.packageManager.getPackageInfo(context.packageName, 0).versionName
+                    }.getOrNull()
+                }
+                if (versionName != null) {
+                    Text(
+                        text = "v$versionName",
+                        color = palette.textSecondary,
+                        fontSize = 12.sp
+                    )
+                }
                 val linkColor = if (palette.isDark) Color(0xFF60A5FA) else Color(0xFF2563EB)
                 val repoUrl = "https://github.com/Fouez-Mahrouk/Dominoes"
                 Row(

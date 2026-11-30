@@ -62,6 +62,7 @@ import com.dominoes.app.model.GameMode
 import com.dominoes.app.model.MatchState
 import com.dominoes.app.ui.components.DominoTileCanvas
 import com.dominoes.app.ui.theme.LocalDominoPalette
+import com.dominoes.app.ui.theme.accentButtonBorder
 
 private val SecondaryModes = listOf(
     GameMode.BLOCK,
@@ -191,9 +192,10 @@ fun ModeStartScreen(
                                 modifier = Modifier.height(34.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = palette.accentTeal,
-                                    contentColor = palette.onAccentTeal
-                                )
+                                    containerColor = palette.accentFill,
+                                    contentColor = palette.onAccentFill
+                                ),
+                                border = palette.accentButtonBorder()
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Refresh,
@@ -247,7 +249,7 @@ fun ModeStartScreen(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = palette.surfaceCard,
-                border = BorderStroke(1.dp, palette.divider),
+                border = BorderStroke(palette.borderWidth, palette.divider),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -366,9 +368,10 @@ fun ModeStartScreen(
                     .height(48.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = palette.accentTeal,
-                    contentColor = palette.onAccentTeal
-                )
+                    containerColor = palette.accentFill,
+                    contentColor = palette.onAccentFill
+                ),
+                border = palette.accentButtonBorder()
             ) {
                 Icon(
                     imageVector = Icons.Filled.PlayArrow,
@@ -399,8 +402,8 @@ private fun ModeOptionButton(
         onClick = onClick,
         modifier = modifier.height(if (isFeatured) 48.dp else 44.dp),
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) palette.textPrimary else palette.surfaceCard,
-        border = BorderStroke(1.dp, if (selected) palette.textPrimary else palette.divider),
+        color = if (selected) (if (palette.isDark) palette.textPrimary else palette.accentFill) else palette.surfaceCard,
+        border = BorderStroke(palette.borderWidth, if (selected) (if (palette.isDark) palette.textPrimary else palette.accentFill) else palette.divider),
         shadowElevation = if (selected) 2.dp else 0.dp
     ) {
         Row(
@@ -412,7 +415,7 @@ private fun ModeOptionButton(
         ) {
             Text(
                 text = label,
-                color = if (selected) palette.background else palette.textPrimary,
+                color = if (selected) (if (palette.isDark) palette.background else palette.onAccentFill) else palette.textPrimary,
                 fontSize = if (isFeatured) 17.sp else 14.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -434,7 +437,7 @@ private fun SelectorChip(
         onClick = onClick,
         modifier = modifier.height(38.dp),
         shape = RoundedCornerShape(12.dp),
-        color = if (selected) palette.textPrimary else palette.background.copy(alpha = 0.65f),
+        color = if (selected) (if (palette.isDark) palette.textPrimary else palette.accentFill) else palette.background.copy(alpha = 0.65f),
         shadowElevation = if (selected) 2.dp else 0.dp
     ) {
         Row(
@@ -444,7 +447,7 @@ private fun SelectorChip(
         ) {
             Text(
                 text = label,
-                color = if (selected) palette.background else palette.textSecondary,
+                color = if (selected) (if (palette.isDark) palette.background else palette.onAccentFill) else palette.textSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
@@ -465,7 +468,8 @@ private fun AccentChip(
         onClick = onClick,
         modifier = modifier.height(34.dp),
         shape = RoundedCornerShape(10.dp),
-        color = if (selected) palette.accentTeal else palette.background.copy(alpha = 0.55f)
+        color = if (selected) palette.accentFill else palette.background.copy(alpha = 0.55f),
+        border = if (selected) palette.accentButtonBorder() else null
     ) {
         Row(
             modifier = Modifier.fillMaxSize(),
@@ -474,7 +478,7 @@ private fun AccentChip(
         ) {
             Text(
                 text = label,
-                color = if (selected) palette.onAccentTeal else palette.textSecondary,
+                color = if (selected) palette.onAccentFill else palette.textSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1

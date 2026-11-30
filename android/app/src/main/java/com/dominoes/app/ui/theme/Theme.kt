@@ -19,6 +19,7 @@
 
 package com.dominoes.app.ui.theme
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -96,6 +97,11 @@ data class DominoPalette(
     val amberHighlight: Color,
     val danger: Color,
     val onBoardWell: Color = Color(0xFFF6F0E4),
+    // Filled accent buttons: bright amber with dark text; light palettes add a dark outline.
+    val accentFill: Color = Color(0xFFFFC233),
+    val onAccentFill: Color = Color(0xFF1A1200),
+    val accentFillOutline: Color = Color.Transparent,
+    val accentFillOutlineWidth: Dp = 0.dp,
     val highContrast: Boolean = false,
     val borderWidth: Dp = 1.dp
 )
@@ -110,7 +116,7 @@ private val LightDominoPalette = DominoPalette(
     textPrimary = Color(0xFF1B1710),
     textSecondary = Color(0xFF6B6150),
     divider = Color(0x1F1B1710),
-    accentTeal = Color(0xFFA85A00),
+    accentTeal = Color(0xFF94581E),
     onAccentTeal = Color(0xFFFFFFFF),
     tileBody = Color(0xFFF6EEDC),
     tileBorder = Color(0xFFCBBE9F),
@@ -119,7 +125,9 @@ private val LightDominoPalette = DominoPalette(
     tileBack = Color(0xFFE6DAC0),
     spinnerTint = Color(0xFFFFC233),
     amberHighlight = Color(0xFFB86E00),
-    danger = Color(0xFFC62828)
+    danger = Color(0xFFC62828),
+    accentFill = Color(0xFF94581E),
+    onAccentFill = Color(0xFFFFFFFF)
 )
 
 // Warm near-black, lantern amber, dark felt, ivory tiles.
@@ -154,7 +162,7 @@ private val LightHighContrastPalette = DominoPalette(
     textPrimary = Color(0xFF000000),
     textSecondary = Color(0xFF3D3626),
     divider = Color(0xB31B1710),
-    accentTeal = Color(0xFF8A4500),
+    accentTeal = Color(0xFF7A4812),
     onAccentTeal = Color(0xFFFFFFFF),
     tileBody = Color(0xFFFFFAEB),
     tileBorder = Color(0xFF1B1710),
@@ -162,10 +170,12 @@ private val LightHighContrastPalette = DominoPalette(
     tilePip = Color(0xFF000000),
     tileBack = Color(0xFFE2D5B8),
     spinnerTint = Color(0xFFFFB300),
-    amberHighlight = Color(0xFF8A4500),
+    amberHighlight = Color(0xFF7A4812),
     danger = Color(0xFFB00020),
+    accentFill = Color(0xFF7A4812),
+    onAccentFill = Color(0xFFFFFFFF),
     highContrast = true,
-    borderWidth = 2.dp
+    borderWidth = 0.84.dp
 )
 
 private val DarkHighContrastPalette = DominoPalette(
@@ -187,14 +197,20 @@ private val DarkHighContrastPalette = DominoPalette(
     spinnerTint = Color(0xFFFFD24D),
     amberHighlight = Color(0xFFFFE08A),
     danger = Color(0xFFFF9A8E),
+    accentFill = Color(0xFFFFD24D),
+    onAccentFill = Color(0xFF000000),
     highContrast = true,
-    borderWidth = 2.dp
+    borderWidth = 0.84.dp
 )
 
 val LocalDominoPalette = staticCompositionLocalOf { LightDominoPalette }
 
+/** Outline for filled accent buttons, or null when the palette needs none. */
+fun DominoPalette.accentButtonBorder(): BorderStroke? =
+    if (accentFillOutlineWidth > 0.dp) BorderStroke(accentFillOutlineWidth, accentFillOutline) else null
+
 private val MaterialLightScheme = lightColorScheme(
-    primary = Color(0xFFA85A00),
+    primary = Color(0xFF94581E),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFFFE7B8),
     onPrimaryContainer = Color(0xFF3A2000),

@@ -80,10 +80,10 @@ fun DominoTileCanvas(
 
         val faceTop = if (palette.isDark) Color(0xFFFFF8E1) else Color(0xFFFFFFFF)
         val faceBottom = if (palette.isDark) Color(0xFFE8D5B7) else Color(0xFFF0EDE6)
-        val edgeColor = if (palette.isDark) Color(0xFFC4A87A) else Color(0xFFD5CFC3)
-        val subtleBorderColor = if (palette.isDark) Color(0xFF37474F) else Color(0xFFD5CFC3)
-        val pipColor = (if (palette.isDark) Color(0xFF1A2A3A) else Color(0xFF3A3A3A)).copy(alpha = alpha)
-        val divColor = (if (palette.isDark) Color(0xFF1A2A3A) else Color(0xFF3A3A3A)).copy(alpha = 0.22f * alpha)
+        val edgeColor = if (palette.highContrast) Color(0xFF3A2F1C) else if (palette.isDark) Color(0xFFC4A87A) else Color(0xFFD5CFC3)
+        val subtleBorderColor = if (palette.highContrast) Color.Black else if (palette.isDark) Color(0xFF37474F) else Color(0xFFA89A78)
+        val pipColor = (if (palette.highContrast) Color.Black else if (palette.isDark) Color(0xFF1A2A3A) else Color(0xFF3A3A3A)).copy(alpha = alpha)
+        val divColor = (if (palette.highContrast) Color.Black else if (palette.isDark) Color(0xFF1A2A3A) else Color(0xFF3A3A3A)).copy(alpha = (if (palette.highContrast) 0.65f else 0.22f) * alpha)
 
         // Soft, wide ambient shadow (6dp elevation, ~8dp blur spread, 25% light / 40% dark)
         val targetShadowAlpha = (
@@ -138,13 +138,13 @@ fun DominoTileCanvas(
         // Border: 1dp subtle border (20% darker than tile face bottom), with selection/playable cue in hand
         val borderColor = when {
             isSelected -> palette.accentTeal
-            isPlayable -> palette.accentTeal.copy(alpha = 0.70f)
+            isPlayable -> palette.accentTeal.copy(alpha = if (palette.highContrast) 1f else 0.70f)
             else -> subtleBorderColor
         }
         val strokeW = when {
-            isSelected -> 2.dp.toPx()
-            isPlayable -> 1.5.dp.toPx()
-            else -> 1.dp.toPx()
+            isSelected -> (palette.borderWidth * 2f).toPx()
+            isPlayable -> (palette.borderWidth * 1.5f).toPx()
+            else -> palette.borderWidth.toPx()
         }
         val halfStroke = strokeW / 2f
         drawRoundRect(
@@ -182,7 +182,8 @@ fun DominoTileCanvas(
         if (isSpinner) {
             val dotDiameter = min(8.dp.toPx(), minSide * 0.40f)
             drawCircle(
-                color = Color(0xFFFFD600).copy(alpha = 0.80f * alpha),
+                color = (if (palette.isDark) Color(0xFFFFD600) else palette.accentFill)
+                    .copy(alpha = (if (palette.isDark) 0.80f else 0.90f) * alpha),
                 radius = dotDiameter / 2f,
                 center = Offset(w / 2f, faceHeight / 2f)
             )
@@ -252,11 +253,11 @@ fun DominoTileBackCanvas(
             cornerRadius = CornerRadius(corner, corner)
         )
         drawRoundRect(
-            color = palette.tileBorder.copy(alpha = 0.7f),
+            color = palette.tileBorder.copy(alpha = if (palette.highContrast) 1f else 0.7f),
             topLeft = Offset.Zero,
             size = Size(w, h),
             cornerRadius = CornerRadius(corner, corner),
-            style = Stroke(width = 1.dp.toPx())
+            style = Stroke(width = palette.borderWidth.toPx())
         )
         drawLine(
             color = palette.tileDivider,

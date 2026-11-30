@@ -78,7 +78,7 @@ class MainActivity : ComponentActivity() {
                 vm.quitToMenuImmediate()
             }
 
-            DominoesTheme(themeMode = settings.theme) {
+            DominoesTheme(themeMode = settings.theme, highContrast = settings.highContrast) {
                 val palette = LocalDominoPalette.current
 
                 Scaffold(
@@ -154,6 +154,9 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onSelectDefaultDifficulty = { diff ->
                                     vm.updateSettings { it.copy(difficulty = diff) }
+                                },
+                                onToggleHighContrast = {
+                                    vm.updateSettings { it.copy(highContrast = !it.highContrast) }
                                 },
                                 onResetScores = vm::resetAllScores
                             )

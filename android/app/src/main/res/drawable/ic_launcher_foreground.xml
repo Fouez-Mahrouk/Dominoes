@@ -1,23 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Ivory domino tile silhouette -->
+    <!-- Soft shadow -->
+    <group android:translateY="2.5">
+        <path
+            android:fillColor="#59000000"
+            android:pathData="M43,24h22c3.3,0 6,2.7 6,6v48c0,3.3 -2.7,6 -6,6H43c-3.3,0 -6,-2.7 -6,-6V30C37,26.7 39.7,24 43,24z" />
+    </group>
+    <!-- Ivory domino tile -->
+    <path android:pathData="M43,24h22c3.3,0 6,2.7 6,6v48c0,3.3 -2.7,6 -6,6H43c-3.3,0 -6,-2.7 -6,-6V30C37,26.7 39.7,24 43,24z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="24"
+                android:endX="54"
+                android:endY="84"
+                android:startColor="#FFF6EEDC"
+                android:endColor="#FFE6D9BC" />
+        </aapt:attr>
+    </path>
+    <!-- Divider -->
     <path
-        android:fillColor="#FAF8F4"
-        android:pathData="M40,22h28c3.3,0 6,2.7 6,6v52c0,3.3 -2.7,6 -6,6H40c-3.3,0 -6,-2.7 -6,-6V28C34,24.7 36.7,22 40,22z" />
-    <!-- Center divider line -->
+        android:fillColor="#BF1A1208"
+        android:pathData="M42,53.2h24v1.6H42z" />
+    <!-- Pips -->
     <path
-        android:fillColor="#0F766E"
-        android:pathData="M39,53h30v2H39z" />
-    <!-- Top pips (5) -->
+        android:fillColor="#1A1208"
+        android:pathData="M45.9,32.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM56.9,32.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM45.9,38.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM56.9,38.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM45.9,44.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM56.9,44.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM45.9,62.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM56.9,62.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM45.9,76.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM56.9,76.5a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0z" />
+    <!-- Lantern pip (centre of the five) -->
     <path
-        android:fillColor="#171A21"
-        android:pathData="M45,30a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z M63,30a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z M54,37a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z M45,44a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z M63,44a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
-    <!-- Bottom pips (3) -->
-    <path
-        android:fillColor="#0F766E"
-        android:pathData="M45,61a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z M54,68a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z M63,75a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
+        android:fillColor="#FFC233"
+        android:strokeColor="#1A1208"
+        android:strokeWidth="0.9"
+        android:pathData="M50.6,69.5a3.4,3.4 0 1,0 6.8,0a3.4,3.4 0 1,0 -6.8,0z" />
 </vector>

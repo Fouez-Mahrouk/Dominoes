@@ -58,6 +58,7 @@ import com.dominoes.app.model.DominoTile
 import com.dominoes.app.model.GameMode
 import com.dominoes.app.ui.components.DominoTileCanvas
 import com.dominoes.app.ui.theme.LocalDominoPalette
+import com.dominoes.app.ui.theme.accentButtonBorder
 
 private data class ModeGuide(
     val id: GameMode,
@@ -183,12 +184,16 @@ fun HowToPlayScreen(modifier: Modifier = Modifier) {
                 Surface(
                     onClick = { activeMode = m.id },
                     shape = RoundedCornerShape(14.dp),
-                    color = if (selected) palette.accentTeal else palette.surfaceCard,
-                    border = BorderStroke(1.dp, if (selected) palette.accentTeal else palette.divider)
+                    color = if (selected) palette.accentFill else palette.surfaceCard,
+                    border = if (selected) {
+                        palette.accentButtonBorder() ?: BorderStroke(palette.borderWidth, palette.accentFill)
+                    } else {
+                        BorderStroke(palette.borderWidth, palette.divider)
+                    }
                 ) {
                     Text(
                         text = m.tabTitle,
-                        color = if (selected) palette.onAccentTeal else palette.textSecondary,
+                        color = if (selected) palette.onAccentFill else palette.textSecondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)

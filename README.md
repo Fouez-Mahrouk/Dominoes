@@ -62,4 +62,5 @@ cd android
 
 ## Credits
 
+Fonts: Fraunces and Figtree, SIL Open Font License 1.1
 Built by [Fouez Mahrouk](https://github.com/Fouez-Mahrouk)   

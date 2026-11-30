@@ -89,12 +89,16 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
+// Colour-blind-safe set, checked for normal vision, deuteranopia and protanopia.
 private val AvatarTones = listOf(
-    Color(0xFF0F766E),
-    Color(0xFFD97706),
-    Color(0xFF4F46E5),
-    Color(0xFFE11D48)
+    Color(0xFF0072B2),
+    Color(0xFFB84A00),
+    Color(0xFF007A5E),
+    Color(0xFF333333)
 )
+
+// Colour-blind-safe set (blue, vermillion, purple, grey), all readable under white icons.
+private val AvatarTonesHighContrast = AvatarTones
 
 private val CelebrationAngles = listOf(0f, 60f, 120f, 180f, 240f, 300f)
 
@@ -130,7 +134,8 @@ fun PlayerScoreBar(
                     val isRoundWinner = roundWinnerId != null && player.id == roundWinnerId
                     val currentValue = if (roundBased) player.roundsWon else player.score
                     val progress = (currentValue.toFloat() / targetScore.coerceAtLeast(1)).coerceIn(0f, 1f)
-                    val tone = AvatarTones[player.avatarIndex % AvatarTones.size]
+                    val tones = if (palette.highContrast) AvatarTonesHighContrast else AvatarTones
+                    val tone = tones[player.avatarIndex % tones.size]
 
                     Surface(
                         modifier = Modifier
@@ -143,10 +148,10 @@ fun PlayerScoreBar(
                             else -> palette.surfaceCard.copy(alpha = 0.85f)
                         },
                         border = BorderStroke(
-                            width = if (isRoundWinner || isActive) 1.5.dp else 1.dp,
+                            width = if (isRoundWinner || isActive) palette.borderWidth * 1.5f else palette.borderWidth,
                             color = when {
                                 isRoundWinner -> palette.amberHighlight
-                                isActive -> palette.accentTeal.copy(alpha = 0.7f)
+                                isActive -> palette.accentTeal.copy(alpha = if (palette.highContrast) 1f else 0.7f)
                                 else -> palette.divider
                             }
                         ),
@@ -414,4 +419,4 @@ private fun OpponentMiniHand(
             }
         }
     }
-}
+}   

@@ -62,6 +62,7 @@ import com.dominoes.app.model.GameMode
 import com.dominoes.app.model.MatchState
 import com.dominoes.app.model.WinType
 import com.dominoes.app.ui.theme.LocalDominoPalette
+import com.dominoes.app.ui.theme.accentButtonBorder
 
 @Composable
 fun PassDeviceDialog(
@@ -118,9 +119,10 @@ fun PassDeviceDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.accentTeal,
-                        contentColor = palette.onAccentTeal
-                    )
+                        containerColor = palette.accentFill,
+                        contentColor = palette.onAccentFill
+                    ),
+                    border = palette.accentButtonBorder()
                 ) {
                     Text(
                         text = "Reveal $playerName's Hand",
@@ -234,9 +236,10 @@ fun ModeTipDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.accentTeal,
-                        contentColor = palette.onAccentTeal
-                    )
+                        containerColor = palette.accentFill,
+                        contentColor = palette.onAccentFill
+                    ),
+                    border = palette.accentButtonBorder()
                 ) {
                     Text(text = "Start Playing", fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.size(8.dp))
@@ -365,9 +368,10 @@ fun RoundSummaryDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.accentTeal,
-                        contentColor = palette.onAccentTeal
-                    )
+                        containerColor = palette.accentFill,
+                        contentColor = palette.onAccentFill
+                    ),
+                    border = palette.accentButtonBorder()
                 ) {
                     Text(
                         text = "Continue to Round ${summary.roundNumber + 1}",
@@ -526,9 +530,10 @@ fun GameOverDialog(
                             .height(48.dp),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = palette.accentTeal,
-                            contentColor = palette.onAccentTeal
-                        )
+                            containerColor = palette.accentFill,
+                            contentColor = palette.onAccentFill
+                        ),
+                        border = palette.accentButtonBorder()
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Refresh,

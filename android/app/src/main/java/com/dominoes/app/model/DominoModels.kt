@@ -165,7 +165,8 @@ data class GameSettings(
     val vibrationEnabled: Boolean = true,
     val soundEnabled: Boolean = true,
     val difficulty: Difficulty = Difficulty.MEDIUM,
-    val showModeTipOnStart: Boolean = true
+    val showModeTipOnStart: Boolean = true,
+    val highContrast: Boolean = false
 )
 
 data class ScoringEvent(

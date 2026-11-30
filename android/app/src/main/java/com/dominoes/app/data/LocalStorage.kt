@@ -58,7 +58,8 @@ class LocalStorage(context: Context) {
                 vibrationEnabled = o.optBoolean("vibrationEnabled", true),
                 soundEnabled = o.optBoolean("soundEnabled", true),
                 difficulty = Difficulty.fromId(o.optString("difficulty", "medium")),
-                showModeTipOnStart = o.optBoolean("showModeTipOnStart", true)
+                showModeTipOnStart = o.optBoolean("showModeTipOnStart", true),
+                highContrast = o.optBoolean("highContrast", false)
             )
         }.getOrDefault(GameSettings())
     }
@@ -70,6 +71,7 @@ class LocalStorage(context: Context) {
             .put("soundEnabled", settings.soundEnabled)
             .put("difficulty", settings.difficulty.id)
             .put("showModeTipOnStart", settings.showModeTipOnStart)
+            .put("highContrast", settings.highContrast)
         prefs.edit().putString(KEY_SETTINGS, o.toString()).apply()
     }
 

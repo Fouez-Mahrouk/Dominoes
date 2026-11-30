@@ -111,6 +111,7 @@ import com.dominoes.app.model.PlacedTile
 import com.dominoes.app.model.PlayTarget
 import com.dominoes.app.model.RoundWinCelebration
 import com.dominoes.app.ui.theme.LocalDominoPalette
+import com.dominoes.app.ui.theme.accentButtonBorder
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
@@ -528,7 +529,7 @@ fun GameBoardScreen(
                             .clip(RoundedCornerShape(14.dp))
                             .background(
                                 if (!palette.isDark && (isRootHovered || isRootValid)) {
-                                    Color.White.copy(alpha = if (isRootHovered) 0.55f else 0.40f)
+                                    palette.spinnerTint.copy(alpha = if (isRootHovered) 0.30f else 0.14f)
                                 } else {
                                     Color.Transparent
                                 }
@@ -539,8 +540,8 @@ fun GameBoardScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         val dashColor = if (!palette.isDark) {
-                            if (isRootHovered || isRootValid) Color.White.copy(alpha = 0.60f)
-                            else Color.White.copy(alpha = 0.45f)
+                            if (isRootHovered || isRootValid) palette.spinnerTint
+                            else palette.onBoardWell.copy(alpha = 0.45f)
                         } else {
                             if (isRootHovered || isRootValid) palette.accentTeal else palette.textSecondary.copy(alpha = 0.45f)
                         }
@@ -561,7 +562,7 @@ fun GameBoardScreen(
                         }
                         Text(
                             text = if (isHumanTurn) "Play Here" else "${currentPlayer.name} opens",
-                            color = if (!palette.isDark) Color.White.copy(alpha = 0.90f) else palette.textSecondary,
+                            color = if (!palette.isDark) palette.onBoardWell else palette.textSecondary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -603,7 +604,7 @@ fun GameBoardScreen(
                                             .clip(RoundedCornerShape(10.dp))
                                             .background(
                                                 if (!palette.isDark) {
-                                                    Color.White.copy(alpha = if (isHovered) 0.55f else 0.40f)
+                                                    palette.spinnerTint.copy(alpha = if (isHovered) 0.30f else 0.14f)
                                                 } else {
                                                     if (isHovered) palette.accentTeal.copy(alpha = 0.30f)
                                                     else palette.accentTeal.copy(alpha = 0.14f)
@@ -617,7 +618,7 @@ fun GameBoardScreen(
                                         Canvas(modifier = Modifier.fillMaxSize()) {
                                             drawRoundRect(
                                                 color = if (!palette.isDark) {
-                                                    Color.White.copy(alpha = 0.60f)
+                                                    palette.spinnerTint
                                                 } else {
                                                     palette.accentTeal
                                                 },
@@ -635,7 +636,7 @@ fun GameBoardScreen(
                                         }
                                         Text(
                                             text = "${dz.end.requiredPip}",
-                                            color = if (!palette.isDark) Color.White else palette.accentTeal,
+                                            color = palette.spinnerTint,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -857,9 +858,10 @@ fun GameBoardScreen(
                             onClick = if (canDraw) onDrawTile else onPassTurn,
                             shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (canDraw) palette.accentTeal else palette.textPrimary,
-                                contentColor = if (canDraw) palette.onAccentTeal else palette.background
-                            )
+                                containerColor = if (canDraw) palette.accentFill else palette.textPrimary,
+                                contentColor = if (canDraw) palette.onAccentFill else palette.background
+                            ),
+                            border = if (canDraw) palette.accentButtonBorder() else null
                         ) {
                             Icon(
                                 imageVector = if (canDraw) Icons.Filled.Layers else Icons.Filled.PlayArrow,
