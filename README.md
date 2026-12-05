@@ -1,5 +1,3 @@
-# Dominoes
-
 <h1 align="center">Dominoes for Android</h1>
 
 <p align="center">
