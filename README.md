@@ -42,6 +42,7 @@ Offline, ad-free dominoes with five game modes, smart AI and a high-contrast the
 - **2, 3, or 4 players** (human + AI)
 - **3 AI difficulty levels:** Easy, Medium, Hard
 - **Modern Material 3 UI** with automatic light/dark mode
+- **Colored-friendly measured not guessed** for normal vision, deuteranopia (red-blind), and protanopia (green-blind).
 - **Haptic feedback** — vibration on tile pickup, placement, scoring, and win
 - **Sound effects** — subtle, offline, no bloat
 - **Auto-pan camera** — follows the action, no zooming out
