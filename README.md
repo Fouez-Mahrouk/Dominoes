@@ -1,20 +1,40 @@
 # Dominoes
 
-A clean, offline, ad-free dominoes game. No tracking. No data collection. No internet required.
+<h1 align="center">Dominoes for Android</h1>
 
-## Screenshots
+<p align="center">
+Offline, ad-free dominoes with five game modes, smart AI and a high-contrast theme.
+</p>
 
-| Start Screen | Scoring |
-|:---:|:---:|
-| ![Start Screen](Screenshots/Start-screen.jpg) | ![Scoring](Screenshots/Scoring.jpg) |
+<p align="center">
+  <a href="https://github.com/Fouez-Mahrouk/Dominoes/releases/latest"><img src="https://img.shields.io/github/v/release/Fouez-Mahrouk/Dominoes?style=for-the-badge" alt="Release"></a>
+  <a href="https://github.com/Fouez-Mahrouk/Dominoes/releases"><img src="https://img.shields.io/github/downloads/Fouez-Mahrouk/Dominoes/total?style=for-the-badge" alt="Downloads"></a>
+  <a href="https://github.com/Fouez-Mahrouk/Dominoes/stargazers"><img src="https://img.shields.io/github/stars/Fouez-Mahrouk/Dominoes?style=for-the-badge" alt="Stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Fouez-Mahrouk/Dominoes?style=for-the-badge" alt="License"></a>
+</p>
 
-| Light Mode | Dark Mode |
-|:---:|:---:|
-| ![Light Mode](Screenshots/Game-light.jpg) | ![Dark Mode](Screenshots/Game-dark.jpg) |
+<h2 align="center">Download</h2>
 
-| Settings |
-|:---:|
-| ![Settings](Screenshots/Settings.jpg) |
+<p align="center">
+  <a href="https://github.com/Fouez-Mahrouk/Dominoes/releases/latest"><img src="https://img.shields.io/badge/Get_it_on-GitHub-black?style=for-the-badge&logo=github" alt="Get it on GitHub"></a>
+</p>
+
+<h2 align="center">Screenshots</h2>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/Start-screen.jpg" alt="Start Screen" width="280"></td>
+    <td align="center"><img src="docs/screenshots/Scoring.jpg" alt="Scoring" width="280"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/Game-light.jpg" alt="Light Mode" width="280"></td>
+    <td align="center"><img src="docs/screenshots/Game-dark.jpg" alt="Dark Mode" width="280"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/Settings.jpg" alt="Settings" width="280"></td>
+  </tr>
+</table>    
+
 
 ## Features
 
@@ -63,4 +83,6 @@ cd android
 ## Credits
 
 Fonts: Fraunces and Figtree, SIL Open Font License 1.1
+
+
 Built by [Fouez Mahrouk](https://github.com/Fouez-Mahrouk)   
