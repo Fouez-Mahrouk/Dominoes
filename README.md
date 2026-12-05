@@ -1,6 +1,9 @@
 <h1 align="center">Dominoes for Android</h1>
 
 <p align="center">
+  <img src="docs/banner.png" alt="Dominoes" width="100%">
+</p>
+<p align="center">
 Offline, ad-free dominoes with five game modes, smart AI and a high-contrast theme.
 </p>
 
